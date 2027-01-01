@@ -1,0 +1,19 @@
+# Simulation systems
+
+## Clock and scheduling
+Default candidate: 1440 game minutes per 60 real minutes (24×). Expose preset clock rates in settings. Advance via integer-tick mapping, not frame count. Pausing and save/loading preserve tick and fractional residual. Seasonal daylight depends on simulated calendar and location; visual lighting and schedules share the same clock. Fast travel is optional and explicit; preserve 1:1 geometry initially. Separate real-time repair display targets from world-calendar job time.
+
+## Transport
+Data-driven classes for ordinary road vehicles, bikes, bus, subway, train, ferry and later aviation. Local vehicles have position, speed, steering, wheel/ground constraints and occupant seats; use stable physics engine adapters and measured plausibility. Distant movement uses route progress and schedules. Navigation uses public road/transit graph with safe boarding, stops, accessibility and valid transitions. First benchmark: drive a graybox vehicle, walk and board one scheduled transit route, save/resume; no realistic hijacking, evasion or dangerous maneuver training.
+
+## Resident model
+Stable ResidentId, category, home/work zone, fictional name, preferences, schedule, relationship graph, memory summaries and bounded event history. Key residents persist across visits; background population uses stable regional seeds and aggregates, promote only when interaction matters. Scheduler phases: choose task, resolve itinerary, execute action, react to event, update memory. Rule/state-machine or utility system owns ground truth. Optional local language model generates dialogue from approved context, never mutates world directly; validate structured actions, timeouts, deterministic fallback, bounded token/compute budget, opt-out. No requirement for every pedestrian to run an LLM.
+
+## Reputation
+Provisional vector of six bounded axes in [-1,1]: compassion, respect for shared rules, reliability, influence, courage and generosity. Separate observation from ground truth. For each authorized event update public reputation with signed delta and bounded weights, clamp each axis; NPC-specific view updates only when that NPC witnesses or learns it through an explicit fictional channel. Relationship score combines dot product of NPC preference vector and perceived reputation, memory summary, relationship-specific history and current context using bounded terms. Avoid universal moral judgments or immutable labels. Record reasons for reactions, ensure consistent replay and balance; tune weights with playtesting. Public and private values persist.
+
+## Economy
+Use fictional minor-unit integer balances and immutable double-entry transactions. Each event has unique transaction ID; reject insufficient funds where required and duplicate replay. Shop stock, wages, services, repairs, vehicles, property and business operating costs are modeled by simplified simulated supply/demand with explicit bounded prices. No real money, gambling or real trading. Simulated companies and share prices use fictional tickers, accounting and scenario-based supply/demand; no live markets or actionable investing. Test conservation, rounding, replay, save/load, invalid purchase and market stability.
+
+## Events, needs and customization
+Compose civic events from trigger, eligible fictional context, participants, duration, state and non-operational outcome; examples errands, neighborhood festivals, weather disruptions, service calls and transit delays. Seed random streams, cap concurrency, cooldown by template and region; measure repeated patterns. No promises of infinite distinct content. Food/rest/drink only mild optional regeneration/stamina modifiers with nonblocking gameplay; no real dietary tracking. Customize approved plots through validated presets, furniture and cosmetic edits; preview, undo, collision/navigation validation, persist ownership.
