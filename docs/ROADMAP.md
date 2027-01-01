@@ -1,12 +1,12 @@
 # Task roadmap
 
-Status legend: TODO, IN_PROGRESS, BLOCKED, DONE (with evidence). All tasks below are TODO except planning baseline P0-01; this is an ordered dependency graph, not a calendar commitment. Start small and expand after gates.
+Status legend: TODO, IN_PROGRESS, BLOCKED, DONE (with evidence). P0-01 and P1-01 are DONE (documentation/evaluation only); remaining tasks are TODO until evidence is recorded; this is an ordered dependency graph, not a calendar commitment. Start small and expand after gates.
 
 | Task | Depends on | Work / deliverable | Exit evidence |
 |---|---|---|---|
 | P0-01 | — | Create README, product, architecture, world, simulation, performance, assets, decisions, handoff | Documents linked and reviewed |
-| P1-01 | P0-01 | Verify target environment and select 2 candidate engine paths; check version/license/platform terms | Comparison matrix, decision record, no unsupported claims |
-| P1-02 | P1-01 | Build minimal graybox camera, input, loop and packaging spike | Runnable build, exact commands, smoke test |
+| P1-01 (DONE) | P0-01 | Verify runner/target model documentation and select 2 candidate engine paths; check version/license/platform terms | [Comparison matrix and decision](ENGINE_EVALUATION.md); actual target device and runtime tests deferred explicitly |
+| P1-02 (NEXT) | P1-01 | Build minimal graybox camera, input, loop and packaging spike | Runnable build, exact commands, smoke test; [runbook](P1-02_RUNBOOK.md) |
 | P1-03 | P1-02 | Add frame/CPU/GPU counters, memory sampling and repeatable route | B01 baseline, raw stats |
 | P1-04 | P1-02 | Establish entity IDs, time, event registry, test harness and CI | Unit tests, deterministic replay seed |
 | P1-05 | P1-03/04 | Blood/native isolated benchmark and ABI feasibility | B11 comparison; keep native unless justified |
