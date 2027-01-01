@@ -1,7 +1,7 @@
 # Technical architecture (proposal; not implemented)
 
 ## Engine decision and spike
-P1 compares a mature rendering engine with a minimal native alternative for a representative block. Evaluate Windows packaging, ray tracing quality, asset pipeline, streaming, profiling, C++/plugin integration, licensing, maintainability, build time and mod distribution. Candidate mature engines include Unreal and other engines with suitable capabilities; do not lock a version until actual documentation/license and build are verified. Prefer mature rendering if it meets gates. Enhanced Blood is a prospective CPU simulation module, not a dependency until ABI, compiler maturity, correctness and throughput tests pass. Retain portable reference implementations.
+P1-01 evaluated Unreal Engine 5.9 and Godot 4.8 + native C++ alternative; see [evaluation](ENGINE_EVALUATION.md) and [spike runbook](P1-02_RUNBOOK.md). Unreal is the provisional production choice; Godot is a temporary reference adapter where Unreal is unavailable. No engine build was verified yet. P1-02 compares runtime evidence where available. Evaluate Windows packaging, ray tracing quality, asset pipeline, streaming, profiling, C++/plugin integration, licensing, maintainability, build time and mod distribution. Candidate mature engines include Unreal and other engines with suitable capabilities; pin installed patch/build only after actual documentation/license and build are verified. Prefer mature rendering if it meets gates. Enhanced Blood is a prospective CPU simulation module, not a dependency until ABI, compiler maturity, correctness and throughput tests pass. Retain portable reference implementations.
 
 ## Dependency map
 ```text
