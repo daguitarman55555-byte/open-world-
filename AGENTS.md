@@ -1,0 +1,11 @@
+# Contributor and AI operating instructions
+
+1. Read README, docs/HANDOFF.md, docs/ROADMAP.md and the relevant specification before editing. Inspect branch, status, recent commits and existing changes. Never overwrite another contributor's uncommitted work.
+2. Select a single task ID and state its scope, dependency, acceptance tests, expected files and risks. Work on a feature branch, not main, after this initial planning baseline. Coordinate overlapping work by task ownership; avoid simultaneous changes to the same file.
+3. Preserve user constraints: original content; functional graybox first; 1:1 NYC goal; persistent state; measurable performance; optional Blood only when proven useful; single-player first; fictional safe city activities. Do not import leaked/proprietary game files, reconstruct protected maps or models, use private plans, or add operational dangerous interactions. Do not silently change user requirements.
+4. For code tasks: document the exact environment and dependency versions; prefer pinned dependencies, modular ownership, deterministic tests and explicit units. Benchmark before/after on identical workloads; distinguish actual user PC from CI/other hardware. Never fabricate results, imply unsupported exact accuracy, or claim placeholders are production-ready.
+5. Any change affecting schemas, public interfaces, simulation equations, time, map scale or quality targets needs a decision record and migration/test plan. Do not change project/asset licensing without owner approval.
+6. Run relevant checks, record pass/fail/skipped and reasons, ensure no secret, licensed dataset payload or massive generated output is committed. Do not push unrelated changes. Keep commits small and readable.
+7. Before stopping update docs/HANDOFF.md: date, branch/base/head, task ID, status, files, commands and actual outcomes, known issues, next concrete task, blockers and ownership. Update milestone status only with evidence. Record decisions in docs/DECISIONS.md.
+8. Reviewers should verify that commands are reproducible, performance claims comparable, save versions compatible, privacy/provenance tracked, and changes are scoped. Do not merge a failed gate.
+9. No runtime implementation in P0. Do not start P1 until design baseline is present. The next agent should run P1-01, not attempt the entire city at once.
