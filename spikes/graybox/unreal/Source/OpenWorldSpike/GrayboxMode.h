@@ -47,6 +47,6 @@ private:
     TObjectPtr<UStaticMesh> Cube;
     UPROPERTY()
     TObjectPtr<UMaterialInterface> GrayboxMaterial;
-    void Box(const FString& Label, FVector CenterM, FVector SizeM, FLinearColor Color, bool bSolid);
+    bool Box(const FString& Label, FVector CenterM, FVector SizeM, FLinearColor Color, bool bSolid);
     bool bBuilt = false;
 };
