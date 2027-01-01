@@ -1,4 +1,15 @@
-# P1-02 — Graybox spike runbook (planned, not executed)
+# P1-02 — Graybox spike runbook (source prepared; Windows execution pending)
+
+## Current source candidate (2027-01-01)
+The owner supplied evidence of 64 GB DDR5-6000 memory (Task Manager), an Unreal 5.9 launcher shortcut, Visual Studio Community 18 shortcut and confirmed Game development with C++ installed. RTX 5080 is user-reported. Actual UE patch, MSVC toolset, SDK, CPU and driver still unverified. No remote access to target. Godot path not required unless UE tests fail. The [`spikes/graybox/README.md`](../spikes/graybox/README.md) includes source instructions. From repository root after cloning branch `spike/unreal-graybox`:
+
+```powershell
+.\spikes\graybox\unreal\tools\Run-Graybox.ps1
+```
+
+Add `-Engine 'D:\Epic Games\UE_5.9'` only if necessary; add `-Mode Package` for Windows Development package. The script verifies engine version, builds the module, creates an empty local map via editor Python (or manual fallback), launches standalone window. The C++ game mode builds the 12 buildings from a generated fixture at runtime. Expected log `GRAYBOX_FIXTURE seed=1001 expected_buildings=12 spawned_buildings=12`; inspect for errors and verify actual visible scene/collision. The app and PowerShell script have not been tested on Windows. Capture logs under `spikes/graybox/unreal/Saved/Logs`, omit private paths/account data. Pass the visible and package gates before marking DONE.
+
+Portable checks actually executed on Linux: fixture JSON validation/header parity (PASS), Python source compile (PASS), project descriptor JSON parsing (PASS), standalone C++20 fixture compile with -Wall -Wextra -Werror and executed return code 0. These do not imply Unreal UHT/UBT, Python editor map creation, player movement, rendering, or package pass.
 
 ## Objective and scope
 One original rectangular city block, not a real geographic district: 150m × 150m, 12 plain buildings of varied height, two perpendicular street corridors, ground plane, simple collision shapes, sunlight, camera movement (WASD + mouse, keyboard remap later), reset key, exit key, HUD with build/profile/position. Add deterministic scene manifest (seed 1001, dimensions in meters, stable IDs), same input route for later B01. No geographic data, art packs, interiors, transportation AI, economy, or actual ray tracing required for graybox; no unsafe tactical interactions. Keep simulation/interface neutral; do not implement all P1/P2 work inside this spike.
