@@ -1,6 +1,6 @@
 # Open World — New York life simulator
 
-**Status: P1-01 engine evaluation complete; P1-02 graybox prototype pending. No game build, assets or performance results exist yet.**
+**Status: P1-02 Unreal graybox source candidate committed; Windows compile, visible run and package validation pending. No measured performance results.**
 Development starts after this planning baseline; functional graybox visuals come first.
 
 ## Vision
@@ -27,7 +27,7 @@ The project focuses on ordinary city life, exploration, driving, jobs, businesse
 | Extensibility | Versioned mod interfaces, schema-driven content, permission-limited scripts |
 
 ## Engine direction
-Unreal Engine 5.9 is the provisional production candidate (integrated hardware ray tracing/large-world tooling), with portable C++20 simulation. Godot 4.8 is available in the current runner for a temporary reference graybox; it is not a final engine commitment. Enhanced Blood remains optional pending P1-05. See the scored evaluation and planned setup commands below.
+Unreal Engine 5.9 is the provisional production candidate (integrated hardware ray tracing/large-world tooling), with portable C++20 simulation. Godot 4.8 remains a fallback, but the owner confirms Unreal 5.9 is installed and the project now prioritizes Unreal. Enhanced Blood remains optional pending P1-05. See the scored evaluation and planned setup commands below.
 
 ## Document index
 - [Engine evaluation](docs/ENGINE_EVALUATION.md): P1-01 sources, evidence, scored candidates and provisional decision.
@@ -62,8 +62,8 @@ Unreal Engine 5.9 is the provisional production candidate (integrated hardware r
 
 No milestone is complete merely because code exists. Each requires tests, a reproducible demo, measured limitations and a handoff update.
 
-## Getting started (pre-implementation stage)
-There is **no build command yet**. Read AGENTS.md, then docs/HANDOFF.md, docs/ROADMAP.md and docs/P1-02_RUNBOOK.md. Pick the first unblocked task. Open a focused branch, update acceptance evidence and record the next handoff. Do not claim a feature or benchmark passed without running it.
+## Getting started (P1-02 source candidate)
+[Graybox source and Windows launch instructions](spikes/graybox/README.md) are available. The Unreal project is uncompiled on this runner; target device validation is required. Read AGENTS.md, then docs/HANDOFF.md, docs/ROADMAP.md and docs/P1-02_RUNBOOK.md. Pick the first unblocked task. Open a focused branch, update acceptance evidence and record the next handoff. Do not claim a feature or benchmark passed without running it.
 
 ## License
 Project licensing is not yet selected by the owner. Public visibility does not grant permission to reuse third-party code/assets. Record source licenses before importing anything.
