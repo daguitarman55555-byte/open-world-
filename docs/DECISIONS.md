@@ -24,4 +24,6 @@ Status codes: Accepted baseline, Proposed, Open, Superseded. Record decision dat
 | ADR-018 | Proposed (2027-01-01) | Public project source only; UE EULA 5.9 and Godot MIT reviewed; no engine source/binaries, no license accepted, project license remains owner decision | Owner review before install/distribution; P11 mod/license audit |
 | ADR-019 | Open (2027-01-01) | G915 retail configuration lists Ryzen 9 9900X3D, RTX 5080 16GB, 2TB SSD, RAM listing conflicts; actual device unknown | [P1-02 inventory commands](P1-02_RUNBOOK.md), B10 actual GPU test |
 
+| ADR-020 | Proposed (2027-01-01) | Owner confirms UE 5.9 and VS Community 18 shortcuts, C++ workload, 64 GB DDR5-6000; choose UE-only graybox source candidate. Generate empty map locally and runtime geometry from neutral fixture; no copied content. | P1-02 Windows UBT/UHT, map, visible walk and package gate; actual driver/patch/MSVC unverified |
+
 Do not erase earlier records. If a decision changes, append a superseding entry with evidence and migration implications.
