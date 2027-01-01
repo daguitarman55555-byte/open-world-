@@ -8,7 +8,7 @@
 #include "Components/SkyLightComponent.h"
 #include "Engine/DirectionalLight.h"
 #include "Engine/SkyLight.h"
-#include "Engine/SkyAtmosphere.h"
+#include "Components/SkyAtmosphereComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/StaticMeshActor.h"
 #include "Engine/World.h"
@@ -106,13 +106,13 @@ void AGrayboxMode::RestartPlayer(AController* NewPlayer)
         RestartPlayerAtTransform(NewPlayer, FTransform(SpawnRotation, SpawnLocation));
 }
 
-void AGrayboxMode::Box(const FString& Label, FVector CenterM, FVector SizeM, FLinearColor Color, bool bSolid)
+bool AGrayboxMode::Box(const FString& Label, FVector CenterM, FVector SizeM, FLinearColor Color, bool bSolid)
 {
-    if (!Cube) return;
+    if (!Cube) return false;
     FActorSpawnParameters Params;
     Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
     AStaticMeshActor* Actor = GetWorld()->SpawnActor<AStaticMeshActor>(ToUE(CenterM), FRotator::ZeroRotator, Params);
-    if (!Actor) return;
+    if (!Actor) return false;
     Actor->Tags.Add(FName(*Label));
     UStaticMeshComponent* Mesh = Actor->GetStaticMeshComponent();
     Mesh->SetMobility(EComponentMobility::Movable);
@@ -126,6 +126,7 @@ void AGrayboxMode::Box(const FString& Label, FVector CenterM, FVector SizeM, FLi
             MID->SetVectorParameterValue(TEXT("Color"), Color);
     }
     Mesh->SetMobility(EComponentMobility::Static);
+    return true;
 }
 
 void AGrayboxMode::StartPlay()
@@ -142,9 +143,10 @@ void AGrayboxMode::StartPlay()
         Box(TEXT("StreetY"), FVector(0,0,0.025), FVector(12,150,0.02), FLinearColor(0.12f,0.14f,0.16f), false);
         const FLinearColor Colors[] = { FLinearColor(0.42f,0.45f,0.51f), FLinearColor(0.57f,0.49f,0.41f), FLinearColor(0.36f,0.43f,0.47f) };
         int Index = 0;
+        int Spawned = 0;
         for (const auto& B : GrayboxFixture::Buildings)
         {
-            Box(UTF8_TO_TCHAR(B.Id), FVector(B.X,B.Y,B.Height*0.5), FVector(B.Width,B.Depth,B.Height), Colors[Index++%3], true);
+            if (Box(UTF8_TO_TCHAR(B.Id), FVector(B.X,B.Y,B.Height*0.5), FVector(B.Width,B.Depth,B.Height), Colors[Index++%3], true)) ++Spawned;
         }
         GetWorld()->SpawnActor<ASkyAtmosphere>();
         if (ADirectionalLight* Sun = GetWorld()->SpawnActor<ADirectionalLight>(FVector::ZeroVector, FRotator(-45,-35,0)))
@@ -163,7 +165,8 @@ void AGrayboxMode::StartPlay()
             Sky->GetLightComponent()->SetIntensity(1.0f);
             Sky->GetLightComponent()->RecaptureSky(); // once at boot only
         }
-        UE_LOG(LogTemp, Display, TEXT("GRAYBOX_FIXTURE seed=%d expected_buildings=%d"), GrayboxFixture::Seed, GrayboxFixture::Count);
+        UE_LOG(LogTemp, Display, TEXT("GRAYBOX_FIXTURE seed=%d expected_buildings=%d spawned_buildings=%d"), GrayboxFixture::Seed, GrayboxFixture::Count, Spawned);
+        if (Spawned != GrayboxFixture::Count) UE_LOG(LogTemp, Error, TEXT("GRAYBOX_BUILDING_COUNT_MISMATCH"));
     }
     Super::StartPlay();
 }
