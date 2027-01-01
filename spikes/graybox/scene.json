@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "seed": 1001,
+  "units": "m",
+  "axes": "right-handed; +x east, +y north, +z up",
+  "extent_m": 150,
+  "street_width_m": 12,
+  "spawn_m": [
+    0,
+    0,
+    1.2
+  ],
+  "buildings": [
+    {
+      "id": "B01",
+      "x_m": -23,
+      "y_m": -24,
+      "width_m": 19,
+      "depth_m": 19,
+      "height_m": 23
+    },
+    {
+      "id": "B02",
+      "x_m": -52,
+      "y_m": -24,
+      "width_m": 22,
+      "depth_m": 20,
+      "height_m": 30
+    },
+    {
+      "id": "B03",
+      "x_m": -38,
+      "y_m": -53,
+      "width_m": 27,
+      "depth_m": 21,
+      "height_m": 50
+    },
+    {
+      "id": "B04",
+      "x_m": -23,
+      "y_m": 24,
+      "width_m": 19,
+      "depth_m": 19,
+      "height_m": 18
+    },
+    {
+      "id": "B05",
+      "x_m": -52,
+      "y_m": 24,
+      "width_m": 22,
+      "depth_m": 20,
+      "height_m": 38
+    },
+    {
+      "id": "B06",
+      "x_m": -38,
+      "y_m": 53,
+      "width_m": 27,
+      "depth_m": 21,
+      "height_m": 45
+    },
+    {
+      "id": "B07",
+      "x_m": 23,
+      "y_m": -24,
+      "width_m": 19,
+      "depth_m": 19,
+      "height_m": 26
+    },
+    {
+      "id": "B08",
+      "x_m": 52,
+      "y_m": -24,
+      "width_m": 22,
+      "depth_m": 20,
+      "height_m": 33
+    },
+    {
+      "id": "B09",
+      "x_m": 38,
+      "y_m": -53,
+      "width_m": 27,
+      "depth_m": 21,
+      "height_m": 53
+    },
+    {
+      "id": "B10",
+      "x_m": 23,
+      "y_m": 24,
+      "width_m": 19,
+      "depth_m": 19,
+      "height_m": 21
+    },
+    {
+      "id": "B11",
+      "x_m": 52,
+      "y_m": 24,
+      "width_m": 22,
+      "depth_m": 20,
+      "height_m": 41
+    },
+    {
+      "id": "B12",
+      "x_m": 38,
+      "y_m": 53,
+      "width_m": 27,
+      "depth_m": 21,
+      "height_m": 48
+    }
+  ]
+}
