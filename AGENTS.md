@@ -8,4 +8,4 @@
 6. Run relevant checks, record pass/fail/skipped and reasons, ensure no secret, licensed dataset payload or massive generated output is committed. Do not push unrelated changes. Keep commits small and readable.
 7. Before stopping update docs/HANDOFF.md: date, branch/base/head, task ID, status, files, commands and actual outcomes, known issues, next concrete task, blockers and ownership. Update milestone status only with evidence. Record decisions in docs/DECISIONS.md.
 8. Reviewers should verify that commands are reproducible, performance claims comparable, save versions compatible, privacy/provenance tracked, and changes are scoped. Do not merge a failed gate.
-9. No runtime implementation in P0. Do not start P1 until design baseline is present. The next agent should run P1-01, not attempt the entire city at once.
+9. No runtime implementation in P0. Do not start P1 until design baseline is present. The next agent must read docs/HANDOFF.md for the latest unblocked task, not attempt the entire city at once.

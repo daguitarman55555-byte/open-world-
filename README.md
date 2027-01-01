@@ -1,6 +1,6 @@
 # Open World — New York life simulator
 
-**Status: design only (P0). No engine, assets, builds, or performance results exist yet.**
+**Status: P1-01 engine evaluation complete; P1-02 graybox prototype pending. No game build, assets or performance results exist yet.**
 Development starts after this planning baseline; functional graybox visuals come first.
 
 ## Vision
@@ -26,7 +26,12 @@ The project focuses on ordinary city life, exploration, driving, jobs, businesse
 | Scope | Single-player emergent sandbox first, authored story and multiplayer after stability |
 | Extensibility | Versioned mod interfaces, schema-driven content, permission-limited scripts |
 
+## Engine direction
+Unreal Engine 5.9 is the provisional production candidate (integrated hardware ray tracing/large-world tooling), with portable C++20 simulation. Godot 4.8 is available in the current runner for a temporary reference graybox; it is not a final engine commitment. Enhanced Blood remains optional pending P1-05. See the scored evaluation and planned setup commands below.
+
 ## Document index
+- [Engine evaluation](docs/ENGINE_EVALUATION.md): P1-01 sources, evidence, scored candidates and provisional decision.
+- [Graybox setup runbook](docs/P1-02_RUNBOOK.md): P1-02 scene, prerequisites, commands and acceptance gates.
 - [Product specification](docs/PRODUCT.md): features, acceptance criteria and explicit scope.
 - [Technical architecture](docs/ARCHITECTURE.md): subsystem interfaces, data ownership and proposed repository layout.
 - [World and persistence](docs/WORLD.md): map ingestion, interiors, streaming, saves and repair.
@@ -57,8 +62,8 @@ The project focuses on ordinary city life, exploration, driving, jobs, businesse
 
 No milestone is complete merely because code exists. Each requires tests, a reproducible demo, measured limitations and a handoff update.
 
-## Getting started (design stage)
-There is **no build command yet**. Read AGENTS.md, then docs/HANDOFF.md and docs/ROADMAP.md. Pick the first unblocked task. Open a focused branch, update acceptance evidence and record the next handoff. Do not claim a feature or benchmark passed without running it.
+## Getting started (pre-implementation stage)
+There is **no build command yet**. Read AGENTS.md, then docs/HANDOFF.md, docs/ROADMAP.md and docs/P1-02_RUNBOOK.md. Pick the first unblocked task. Open a focused branch, update acceptance evidence and record the next handoff. Do not claim a feature or benchmark passed without running it.
 
 ## License
 Project licensing is not yet selected by the owner. Public visibility does not grant permission to reuse third-party code/assets. Record source licenses before importing anything.
