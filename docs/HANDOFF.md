@@ -1,12 +1,12 @@
 # AI / developer handoff
 
-**Last updated: 2027-01-01. Stage P0: planning baseline.**
+**Last updated: 2027-01-01. Stage P0: planning baseline complete; P1 not started.**
 Owner repository: daguitarman55555-byte/open-world-. Default branch main. This baseline is documentation only; no code, dependencies, datasets, engine selection, executable or performance tests are present. Do not imply any implementation is complete.
 
 ## Last work
-- P0-01: README with full scope and phased plan plus requirements, architecture, maps/persistence, simulation, QA, asset/mod policy, roadmap and decisions; AGENTS.md establishes contributor workflow.
+- P0-01 DONE: README with full scope and phased plan plus requirements, architecture, maps/persistence, simulation, QA, asset/mod policy, roadmap and decisions; AGENTS.md establishes contributor workflow.
 - Initial README commit: cad46c2755a51d2234d2a77aeda9f140c6522518. Use git log to obtain actual current head (this document cannot self-reference its own commit hash).
-- Verification expected: read all files, resolve README relative links and check task IDs/gates. No runtime tests applicable.
+- Verification completed: all 11 planned files were fetched from main; all 10 supporting files matched their drafted contents; every README relative document link resolved; roadmap contains 43 task IDs. Runtime tests are not applicable. Verification performed via GitHub contents API. Last verified prior head: 20ca344ef2e5382270d2111a4509b205dc871e85.
 - Decisions: functional graybox first, original city life sandbox, 1:1 geographic goal, provisional 60-minute clock, target extreme quality 4K output 60 FPS, no guaranteed result yet. Scope limitations and open decisions in README/DECISIONS.
 
 ## Next concrete task (P1-01)
